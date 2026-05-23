@@ -146,6 +146,14 @@ const About = () => {
             >
               <Button
                 className="bg-purple-600 hover:bg-purple-700 text-white magnetic-btn"
+                onClick={() => {
+                  const link = document.createElement('a');
+                  link.href = '/Obaloluwa_CV_didii (1).docx';
+                  link.download = 'Obaloluwa_CV_didii (1).docx';
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                }}
               >
                 <Download className="mr-2 w-4 h-4" />
                 Download CV
