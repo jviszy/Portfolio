@@ -1,0 +1,28 @@
+/* App-specific styles */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(107, 70, 193, 0.3);
+  color: white;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid rgba(107, 70, 193, 0.5);
+  outline-offset: 2px;
+}
+
+/* Prevent horizontal scroll */
+body {
+  overflow-x: hidden;
+}
+
+/* Image loading placeholder */
+img {
+  background: linear-gradient(135deg, rgba(107, 70, 193, 0.1) 0%, rgba(85, 60, 154, 0.1) 100%);
+}
