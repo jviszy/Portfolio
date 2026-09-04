@@ -1,175 +1,90 @@
-# Olanipekun Obaloluwa - Portfolio Website
+# Olanipekun Obaloluwa — Portfolio
 
-## Local Development Setup
+A personal portfolio for **Olanipekun Obaloluwa**, full-stack developer and Computer
+Science student. Editorial, single-page design built with React, TypeScript, Vite,
+Tailwind CSS and Framer Motion.
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or higher recommended)
-- [VS Code](https://code.visualstudio.com/)
+## Stack
 
----
+- **Vite 7** + **React 19** + **TypeScript**
+- **Tailwind CSS v3** for styling
+- **Framer Motion** for restrained, in-view motion
+- **lucide-react** for icons
 
-## VS Code PowerShell Commands
+## Getting started
 
-### Step 1: Open VS Code in the project folder
-```powershell
-# Navigate to the project folder (change path to where you extracted the files)
-cd C:\Users\YourName\Downloads\portfolio
-
-# Open VS Code
-code .
-```
-
-### Step 2: Install Dependencies
-```powershell
-# Make sure you're in the project root folder
+```bash
 npm install
+npm run dev      # http://localhost:5173
 ```
 
-### Step 3: Start Development Server
-```powershell
-# Start the development server (auto-reload on changes)
-npm run dev
+```bash
+npm run build    # type-checks, then builds to /dist
+npm run preview  # preview the production build locally
 ```
-The site will be available at: **http://localhost:5173**
 
-### Step 4: Build for Production
-```powershell
-# Create a production build
+## Project structure
+
+```
+src/
+  data/site.ts        All content: copy, projects, skills, contact links
+  components/         Navbar, Reveal (motion helpers)
+  sections/           Hero, About, Work, Stack, Contact, Footer
+  lib/                cn() helper, shared easing
+public/
+  images/             Portrait
+  favicon.svg
+  _redirects          SPA fallback for Cloudflare Pages
+  _headers            Caching + security headers for Cloudflare Pages
+```
+
+### Editing content
+
+Everything human-facing lives in [`src/data/site.ts`](src/data/site.ts) — update copy,
+projects, the tech stack, and contact links there without touching layout code.
+
+To swap the portrait, replace `public/images/hero-profile.jpg` (keep the name) or point
+`person.portrait` at a new file.
+
+To add a real project screenshot, drop an image in `public/images/` and set the
+`image` field on that project in `src/data/site.ts`; a designed placeholder plate is
+shown automatically when no image is set.
+
+## Deploying to Cloudflare Pages
+
+This site is a static build (output in `dist/`) and is configured for **Cloudflare
+Pages** — no Vercel config is used.
+
+### Option A — Git integration (recommended)
+
+1. Push this project to a GitHub/GitLab repository.
+2. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**.
+3. Select the repo and use these build settings:
+   - **Framework preset:** Vite
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+4. Deploy. Every push to the production branch redeploys automatically.
+
+### Option B — Direct upload via Wrangler CLI
+
+```bash
 npm run build
+npx wrangler pages deploy dist --project-name olanipekun-portfolio
 ```
 
-### Step 5: Preview Production Build
-```powershell
-# Preview the production build locally
-npm run preview
-```
+The included [`wrangler.toml`](wrangler.toml) sets `pages_build_output_dir = "dist"`, so
+you can also run `npx wrangler pages deploy` after a build.
 
----
+### Notes for Cloudflare
 
-## Hosting from Your PC (Local Network)
+- `public/_redirects` serves `index.html` for any path (safe for this single-page site).
+- `public/_headers` long-caches fingerprinted assets under `/assets/*` and adds basic
+  security headers.
+- Vite is configured with `base: './'`, so assets resolve correctly on any Pages domain
+  or custom domain.
+- No server-side runtime is required — this is fully static and runs on Cloudflare's
+  edge as-is.
 
-### Option A: Using Vite Preview (Recommended)
-```powershell
-# Build first
-npm run build
+## License
 
-# Start preview server on all network interfaces
-npx vite preview --host 0.0.0.0 --port 3000
-```
-Access from other devices on your network using your PC's IP address: **http://YOUR_IP:3000**
-
-### Option B: Using Live Server (VS Code Extension)
-```powershell
-# Install live-server globally
-npm install -g live-server
-
-# Navigate to dist folder and serve
-cd dist
-live-server --port=3000 --host=0.0.0.0
-```
-
-### Option C: Using Python (if installed)
-```powershell
-# Navigate to dist folder
-cd dist
-
-# Python 3
-python -m http.server 3000
-
-# Python 2 (if applicable)
-python -m SimpleHTTPServer 3000
-```
-
-### Option D: Using Node.js http-server
-```powershell
-# Install http-server globally
-npm install -g http-server
-
-# Navigate to dist folder
-cd dist
-
-# Start server
-http-server -p 3000 --cors
-```
-
----
-
-## Find Your IP Address (for local network access)
-```powershell
-# Windows PowerShell
-ipconfig
-
-# Look for "IPv4 Address" under your active network adapter
-```
-
----
-
-## Project Structure
-```
-portfolio/
-├── public/
-│   └── images/          # All project screenshots
-├── src/
-│   ├── sections/        # Page sections
-│   │   ├── Hero.tsx
-│   │   ├── About.tsx
-│   │   ├── Expertise.tsx
-│   │   ├── Projects.tsx
-│   │   ├── Skills.tsx
-│   │   ├── Contact.tsx
-│   │   └── Footer.tsx
-│   ├── components/      # Reusable components
-│   ├── App.tsx          # Main app
-│   └── main.tsx         # Entry point
-├── dist/                # Production build (generated)
-├── index.html
-├── package.json
-├── tailwind.config.js
-├── tsconfig.json
-└── vite.config.ts
-```
-
----
-
-## Tech Stack
-- **React** + TypeScript
-- **Vite** (build tool)
-- **Tailwind CSS** (styling)
-- **shadcn/ui** (UI components)
-- **Lucide React** (icons)
-
----
-
-## Customization
-
-### To update projects:
-Edit `src/sections/Projects.tsx` and add/modify the projects array.
-
-### To update contact links:
-Edit `src/sections/Contact.tsx` and `src/sections/Footer.tsx`.
-
-### To update colors:
-Edit `tailwind.config.js` and `src/index.css`.
-
----
-
-## Deployed Links
-All projects featured in this portfolio:
-
-| Project | Live Site | GitHub |
-|---------|-----------|--------|
-| Savory Bites Restaurant | [Live](https://resturant-website-three-beta.vercel.app/) | [Code](https://github.com/jviszy/Resturant-website) |
-| Admin Dashboard | [Live](https://admin-dashboard-navy-kappa-42.vercel.app/) | [Code](https://github.com/jviszy/admin-dashboard) |
-| Abuja Prime | [Live](https://abujaprime.vercel.app/) | N/A (Built on phone) |
-| Business Website | [Live](https://business-website-ruddy-theta.vercel.app/) | [Code](https://github.com/jviszy/Business-Website) |
-| Luxe Estates | [Live](https://luxe-estates-weld.vercel.app/) | [Code](https://github.com/jviszy/luxe-estates) |
-| Barbershop Site | [Live](https://babershop-site.vercel.app/) | [Code](https://github.com/jviszy/babershop-site) |
-| Healthcare ML Model | N/A | [Code](https://github.com/jviszy/Healthcare-Model-DTS) |
-
----
-
-## Contact Icons
-- **Gmail Icon** -> Opens Gmail compose with your email
-- **WhatsApp Icon** -> Opens WhatsApp chat
-- **LinkedIn Icon** -> Opens LinkedIn profile
-- **GitHub Icon** -> Opens GitHub profile
+© Olanipekun Obaloluwa. All rights reserved.

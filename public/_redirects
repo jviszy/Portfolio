@@ -1,0 +1,3 @@
+# Cloudflare Pages — single-page app fallback.
+# Serves index.html for any unknown path so deep links / refreshes work.
+/*    /index.html   200

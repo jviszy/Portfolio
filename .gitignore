@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Local tooling / editor
+.claude/
+
+# Build-artifact dumps and personal files (not for the public repo)
+*.zip
+ziAUizz8
+ziSe46Is
+Obaloluwa_CV.docx
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

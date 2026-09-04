@@ -1,0 +1,5 @@
+# Cloudflare Pages configuration.
+# Lets you deploy from the CLI with:  npx wrangler pages deploy
+name = "olanipekun-portfolio"
+compatibility_date = "2025-09-04"
+pages_build_output_dir = "dist"
