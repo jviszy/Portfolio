@@ -1,5 +1,9 @@
-# Cloudflare Pages configuration.
-# Lets you deploy from the CLI with:  npx wrangler pages deploy
-name = "olanipekun-portfolio"
+# Cloudflare Workers — Static Assets (serves the built Vite SPA).
+# Deploy with:  npm run build && npx wrangler deploy
+name = "portfolio"
 compatibility_date = "2025-09-04"
-pages_build_output_dir = "dist"
+
+[assets]
+directory = "./dist"
+# Serve index.html for unknown paths (single-page app behaviour).
+not_found_handling = "single-page-application"

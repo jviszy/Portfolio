@@ -65,15 +65,21 @@ Pages** — no Vercel config is used.
    - **Build output directory:** `dist`
 4. Deploy. Every push to the production branch redeploys automatically.
 
-### Option B — Direct upload via Wrangler CLI
+### Option B — Cloudflare Workers (Static Assets) via Wrangler
+
+The included [`wrangler.toml`](wrangler.toml) uses Workers **Static Assets** (`[assets]`
+→ `./dist`), so the site deploys as an assets-only Worker:
 
 ```bash
-npm run build
-npx wrangler pages deploy dist --project-name olanipekun-portfolio
+npm run build          # produces dist/
+npx wrangler deploy    # uploads dist/ to Cloudflare
 ```
 
-The included [`wrangler.toml`](wrangler.toml) sets `pages_build_output_dir = "dist"`, so
-you can also run `npx wrangler pages deploy` after a build.
+If you connected the repo through **Workers Builds** (dashboard), set:
+
+- **Build command:** `npm run build`  ← required so `dist/` exists
+- **Deploy command:** `npx wrangler deploy`
+- **Root directory:** `/`
 
 ### Notes for Cloudflare
 
